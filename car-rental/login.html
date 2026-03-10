@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Car Rental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span>Car</span>Rental
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="login.html" style="color: var(--primary-color);">Login</a></li>
+                    <li><a href="signup.html" class="btn btn-outline" style="padding: 8px 16px;">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="auth-page">
+        <div class="auth-container glass-card">
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Login to your car rental account</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email"><i class="fa-solid fa-envelope"></i> Email / Username</label>
+                    <input type="text" id="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password"
+                        required>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember">
+                    <label for="remember" style="margin: 0; cursor: pointer;">Remember Me</label>
+                </div>
+
+                <button type="submit" class="btn btn-block mb-3">Login</button>
+
+                <div class="text-center mb-3">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">Forgot
+                        Password?</a>
+                </div>
+
+                <div class="text-center" style="font-size: 0.9rem; color: #aaa;">
+                    Don't have an account? <a href="signup.html"
+                        style="color: var(--light-color); font-weight: 600;">Sign Up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

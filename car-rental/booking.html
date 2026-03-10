@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Setup - Car Rental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .booking-summary {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .booking-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .booking-row.total {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 10px;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span>Car</span>Rental
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html" class="btn btn-outline" style="padding: 8px 16px;">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="booking-page" style="padding-top: 120px;">
+        <div class="auth-container glass-card" style="max-width: 550px;">
+            <h2 class="auth-title">Complete Your Booking</h2>
+            <p class="auth-subtitle">Verify the details before proceeding to payment.</p>
+
+            <div class="booking-summary">
+                <div class="booking-row">
+                    <span style="color: #aaa;">Selected Car:</span>
+                    <span id="display-car-name" style="font-weight: 600;">Loading...</span>
+                </div>
+                <div class="booking-row">
+                    <span style="color: #aaa;">Price Per Day:</span>
+                    <span id="display-price-day" style="font-weight: 600;">₹0</span>
+                </div>
+            </div>
+
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="rental-days">Number of Rental Days</label>
+                    <input type="number" id="rental-days" class="form-control" value="1" min="1" max="60" required
+                        style="font-size: 1.2rem; text-align: center;">
+                </div>
+
+                <input type="hidden" id="hidden-total-input" value="0">
+
+                <div class="booking-summary" style="margin-top: 30px;">
+                    <div class="booking-row total">
+                        <span>Total Amount:</span>
+                        <span id="total-amount">₹0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-block mb-2 mt-4" style="font-size: 1.1rem; padding: 15px;">Proceed
+                    to Payment <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></button>
+                <a href="cars.html" class="btn btn-outline btn-block text-center" style="font-weight: normal;">Cancel
+                    Booking</a>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Car Rental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span>Car</span>Rental
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html" class="btn btn-outline"
+                            style="padding: 8px 16px; background: var(--primary-color); color: var(--dark-color);">Sign
+                            Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="auth-page" style="padding-top: 100px;">
+        <div class="auth-container glass-card" style="max-width: 500px;">
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Register to rent your dream car today</p>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" class="form-control" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+91 9876543210" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="license">Driving License Number</label>
+                    <input type="text" id="license" class="form-control" placeholder="DL-1420110012345" required>
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" class="form-control" placeholder="••••••••"
+                            required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-block mb-3 mt-4">Register</button>
+
+                <div class="text-center" style="font-size: 0.9rem; color: #aaa;">
+                    Already have an account? <a href="login.html"
+                        style="color: var(--light-color); font-weight: 600;">Back to Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('images/hero-bg.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: -80px; /* Offset the header */
+        }
+
+        .header-spacer {
+            height: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--light-color);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #ddd;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .featured-cars {
+            padding: 80px 0;
+            background-color: var(--dark-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--light-color);
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: rgba(252, 163, 17, 0.5);
+        }
+
+        .car-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.05);
+        }
+
+        .car-info {
+            padding: 24px;
+        }
+
+        .car-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--light-color);
+        }
+
+        .car-price {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .car-specs i {
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span>Car</span>Rental
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html" class="btn btn-outline" style="padding: 8px 16px;">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="header-spacer"></div>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Rent Your <span>Dream Car</span> Today</h1>
+            <p>Affordable and Reliable Car Rental Service in India</p>
+            <div class="hero-btns">
+                <a href="#featured" class="btn">View Cars</a>
+                <a href="login.html" class="btn btn-outline">Login</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured" class="featured-cars">
+        <div class="container">
+            <h2 class="section-title">Featured <span>Cars</span></h2>
+            
+            <div class="car-grid">
+                <!-- Car 1 -->
+                <div class="car-card">
+                    <div class="car-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&q=80&w=600" alt="Maruti Suzuki Swift" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-name">Maruti Suzuki Swift</h3>
+                        <span class="car-price">₹1500 <small style="color: #aaa; font-weight: normal; font-size: 0.9rem;">/day</small></span>
+                        <div class="car-specs">
+                            <span><i class="fa-solid fa-users"></i> 5 Seats</span>
+                            <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fa-solid fa-gear"></i> Manual</span>
+                        </div>
+                        <a href="booking.html?car=Maruti Suzuki Swift&price=1500" class="btn btn-block">Rent Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card">
+                    <div class="car-img-wrapper">
+                        <img src="images/cars/suv-mockup.png" alt="Hyundai Creta" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-name">Hyundai Creta</h3>
+                        <span class="car-price">₹2500 <small style="color: #aaa; font-weight: normal; font-size: 0.9rem;">/day</small></span>
+                        <div class="car-specs">
+                            <span><i class="fa-solid fa-users"></i> 5 Seats</span>
+                            <span><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+                            <span><i class="fa-solid fa-gear"></i> Auto</span>
+                        </div>
+                        <a href="booking.html?car=Hyundai Creta&price=2500" class="btn btn-block">Rent Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card">
+                    <div class="car-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=600" alt="Tata Nexon" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-name">Tata Nexon</h3>
+                        <span class="car-price">₹2200 <small style="color: #aaa; font-weight: normal; font-size: 0.9rem;">/day</small></span>
+                        <div class="car-specs">
+                            <span><i class="fa-solid fa-users"></i> 5 Seats</span>
+                            <span><i class="fa-solid fa-gas-pump"></i> Petrol</span>
+                            <span><i class="fa-solid fa-gear"></i> Manual</span>
+                        </div>
+                        <a href="booking.html?car=Tata Nexon&price=2200" class="btn btn-block">Rent Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="car-card">
+                    <div class="car-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=600" alt="Mahindra Scorpio" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-name">Mahindra Scorpio</h3>
+                        <span class="car-price">₹3000 <small style="color: #aaa; font-weight: normal; font-size: 0.9rem;">/day</small></span>
+                        <div class="car-specs">
+                            <span><i class="fa-solid fa-users"></i> 7 Seats</span>
+                            <span><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+                            <span><i class="fa-solid fa-gear"></i> Manual</span>
+                        </div>
+                        <a href="booking.html?car=Mahindra Scorpio&price=3000" class="btn btn-block">Rent Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 5 -->
+                <div class="car-card">
+                    <div class="car-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&q=80&w=600" alt="Toyota Innova Crysta" class="car-img">
+                    </div>
+                    <div class="car-info">
+                        <h3 class="car-name">Toyota Innova Crysta</h3>
+                        <span class="car-price">₹3500 <small style="color: #aaa; font-weight: normal; font-size: 0.9rem;">/day</small></span>
+                        <div class="car-specs">
+                            <span><i class="fa-solid fa-users"></i> 7 Seats</span>
+                            <span><i class="fa-solid fa-gas-pump"></i> Diesel</span>
+                            <span><i class="fa-solid fa-gear"></i> Auto</span>
+                        </div>
+                        <a href="booking.html?car=Toyota Innova Crysta&price=3500" class="btn btn-block">Rent Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>

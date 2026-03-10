@@ -1,0 +1,161 @@
+# 🚗 Car Rental Management System — Complete Guide
+
+> **Technology:** C# (.NET 10) · Windows Forms · Newtonsoft.Json (local JSON storage) · QRCoder
+
+---
+
+## 🗂️ Project Structure
+
+```
+CarRentalApp/
+├── Program.cs                  ← Entry point
+├── Models/
+│   └── Models.cs               ← User, Car, Booking, AppData models
+├── Helpers/
+│   ├── DataHelper.cs           ← JSON persistence + seed data + AppState
+│   └── UITheme.cs              ← Colors, fonts, button factories, styled controls
+└── Forms/
+    ├── HomeForm.cs             ← Landing page with hero + car cards
+    ├── LoginForm.cs            ← Client login form
+    ├── SignupForm.cs           ← Registration form
+    ├── ClientDashboard.cs      ← Client panel with sidebar nav
+    ├── BookingForm.cs          ← Book a car with date/price calculator
+    ├── PaymentForm.cs          ← QR code payment + transaction submit
+    ├── AdminLoginForm.cs       ← Admin restricted access login
+    ├── AdminDashboard.cs       ← Full admin panel
+    └── AddCarForm.cs           ← Add / Edit car form
+```
+
+---
+
+## 🚀 How to Run
+
+```powershell
+cd c:\Users\TUSHAR\OneDrive\Desktop\CMS\CarRentalApp
+dotnet run
+```
+
+Or build a release executable:
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained true
+```
+
+---
+
+## 🔑 Default Credentials
+
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | `admin` | `admin123` |
+| Client | Register first via Sign Up | Your chosen password |
+
+> [!NOTE]
+> Admin can also log in using `admin@carrental.com` / `admin123`
+
+---
+
+## 🎨 Color Theme
+
+| Color | Usage |
+|-------|-------|
+| `#0A193C` Dark Blue | Background |
+| `#0D2B64` Mid Blue | Cards, panels |
+| `#FFC107` Yellow | Accents, prices, buttons |
+| `White` | Text |
+| `#1E50B4` Accent Blue | Highlights |
+| `#DC3545` Red | Errors, admin theme |
+| `#28A745` Green | Success, available |
+
+---
+
+## 📋 Feature List
+
+### 🏠 Home Page
+- Hero section with animated decorative elements
+- Car emoji decoration
+- Navigation bar with Login / Sign Up / View Cars
+- **8 featured car cards** with emoji, price, fuel, seats, availability badge
+- "Rent Now" → prompts login if not authenticated
+- Footer
+
+### 👤 Client Login
+- Email or username + password
+- Show/hide password toggle
+- **Shake animation** on wrong credentials
+- "Forgot Password" info dialog
+- Link to Admin Login
+- Enter key support
+
+### 📝 Sign Up
+- Full Name, Email, Phone, Driving License, Password, Confirm Password
+- Validations: email format, 10-digit phone, password min 6 chars, password match
+- Duplicate email detection
+- Auto-login after registration
+
+### 🖥️ Client Dashboard
+- Sidebar: Available Cars / My Bookings / Payment / Logout
+- Car grid cards with spec details and Book Now button
+- Bookings DataGridView with color-coded status
+- Pending payments section with Pay Now button
+
+### 📅 Booking Form
+- Car summary card
+- Date picker (min = today)
+- Rental days (1–365)
+- Auto-calculated return date
+- Live total price calculation
+- Creates booking and marks car unavailable
+
+### 💳 Payment Form
+- Booking summary table
+- **Live QR Code** generated with UPI deep link (using QRCoder)
+- UPI apps: PhonePe, Google Pay, Paytm
+- Transaction ID input field
+- Screenshot upload (optional)
+- Success dialog with booking ID
+
+### 🔧 Admin Dashboard
+- Stats overview: Cars, Bookings, Users, Revenue, Pending
+- Recent bookings table
+- **Manage Cars:** Add, Edit, Delete, Toggle availability
+- **All Bookings:** Full table with all details
+- **Verify Payments:** Approve ✅ or Reject ❌ paid bookings
+- **Manage Users:** View all registered customers
+
+---
+
+## 🚗 Pre-loaded Car Fleet
+
+| # | Car | Fuel | Seats | Price/Day |
+|---|-----|------|-------|-----------|
+| 1 | Maruti Suzuki Swift | Petrol | 5 | ₹1,500 |
+| 2 | Hyundai Creta | Diesel | 5 | ₹2,500 |
+| 3 | Tata Nexon | Petrol | 5 | ₹2,200 |
+| 4 | Mahindra Scorpio | Diesel | 7 | ₹3,000 |
+| 5 | Toyota Innova Crysta | Diesel | 8 | ₹3,500 |
+| 6 | Honda City | Petrol | 5 | ₹2,000 |
+| 7 | Kia Seltos | Petrol | 5 | ₹2,800 |
+| 8 | MG Hector | Petrol | 5 | ₹3,200 |
+
+---
+
+## 💾 Data Storage
+
+Data is saved to:
+```
+%AppData%\CarRentalMS\data.json
+```
+
+Auto-seeds on first run with default admin + 8 cars.
+
+---
+
+## 📦 NuGet Packages
+
+| Package | Purpose |
+|---------|---------|
+| `Newtonsoft.Json` | JSON serialization / persistence |
+| `QRCoder` | Real UPI QR code generation |
+
+> [!TIP]
+> To add a real UPI QR: Admin can update the UPI ID in [PaymentForm.cs](file:///c:/Users/TUSHAR/OneDrive/Desktop/CMS/CarRentalApp/Forms/PaymentForm.cs) → [GenerateQRCode()](file:///c:/Users/TUSHAR/OneDrive/Desktop/CMS/CarRentalApp/Forms/PaymentForm.cs#221-242) method (line: `pa=carrental@ybl`)

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - Car Rental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .payment-layout {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .payment-details {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .payment-row span:first-child {
+            color: #aaa;
+        }
+
+        .payment-row.total {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 12px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .payment-method-btn {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--light-color);
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .payment-method-btn.active {
+            background: rgba(252, 163, 17, 0.1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .payment-method-btn i {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .payment-section-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .payment-section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* QR Specific */
+        .qr-placeholder {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            background: #fff;
+            padding: 10px;
+        }
+
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .payment-layout {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span>Car</span>Rental
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cars.html">Cars</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html" class="btn btn-outline" style="padding: 8px 16px;">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div id="payment-page-wrapper" class="booking-page" style="padding-top: 120px;">
+        <div class="container glass-card" style="max-width: 1000px;">
+
+            <h2 class="auth-title text-center mb-4">Secure Checkout</h2>
+
+            <div class="payment-layout">
+                <!-- Left Column: Details -->
+                <div class="col">
+                    <div class="payment-details">
+                        <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: var(--light-color);">Booking Summary
+                        </h3>
+                        <div class="payment-row">
+                            <span>Car:</span>
+                            <span id="pay-car-name" style="font-weight: 600;">Loading...</span>
+                        </div>
+                        <div class="payment-row">
+                            <span>Rental Days:</span>
+                            <span id="pay-days">0</span>
+                        </div>
+                        <div class="payment-row total">
+                            <span>Total Amount:</span>
+                            <span id="pay-total">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Payment Options Form -->
+                <div class="col" style="flex: 1.5;">
+                    <h3 style="margin-bottom: 20px; color: var(--light-color);">Select Payment Method</h3>
+
+                    <div class="payment-methods">
+                        <div class="payment-method-btn active" data-target="qr-payment">
+                            <i class="fa-solid fa-qrcode"></i>
+                            UPI / QR Code
+                        </div>
+                        <div class="payment-method-btn" data-target="card-payment">
+                            <i class="fa-solid fa-credit-card"></i>
+                            Credit/Debit Card
+                        </div>
+                        <div class="payment-method-btn" data-target="cash-payment">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            Pay at Pickup
+                        </div>
+                    </div>
+
+                    <!-- QR Payment Section -->
+                    <div id="qr-payment" class="payment-section-content active">
+                        <div style="text-align: center;">
+                            <h4 style="margin-bottom: 20px; color: var(--light-color);">Scan QR Code to Pay</h4>
+                            <div class="qr-placeholder">
+                                <img src="images/qr-placeholder.png" alt="QR Code Payment">
+                            </div>
+                            <p style="color: #ccc; font-size: 0.95rem; margin-bottom: 20px;">Scan this QR using UPI apps
+                                like PhonePe, Google Pay, or Paytm.</p>
+
+                            <form id="qr-form" class="payment-form">
+                                <div class="form-group text-left" style="text-align: left;">
+                                    <label for="txn-id">Transaction ID (Reference No.)</label>
+                                    <input type="text" id="txn-id" class="form-control" placeholder="e.g. T220412140922"
+                                        required>
+                                </div>
+                                <button type="submit" class="btn btn-block mt-3"
+                                    style="font-size: 1.1rem; padding: 15px;">Verify Payment <i
+                                        class="fa-solid fa-check" style="margin-left: 5px;"></i></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Card Payment Section -->
+                    <div id="card-payment" class="payment-section-content">
+                        <h4 style="margin-bottom: 20px; color: var(--light-color);">Enter Card Details</h4>
+                        <form id="card-form" class="payment-form">
+                            <div class="form-group">
+                                <label for="card-name">Name on Card</label>
+                                <input type="text" id="card-name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-num">Card Number</label>
+                                <input type="text" id="card-num" class="form-control" placeholder="0000 0000 0000 0000"
+                                    maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry">Expiry Date</label>
+                                    <input type="text" id="expiry" class="form-control" placeholder="MM/YY"
+                                        maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="password" id="cvv" class="form-control" placeholder="123" maxlength="4"
+                                        required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-block mt-3"
+                                style="font-size: 1.1rem; padding: 15px;">Pay Securely <i class="fa-solid fa-lock"
+                                    style="margin-left: 5px;"></i></button>
+                        </form>
+                    </div>
+
+                    <!-- Cash Payment Section -->
+                    <div id="cash-payment" class="payment-section-content">
+                        <h4 style="margin-bottom: 20px; color: var(--light-color);">Pay at Pickup</h4>
+                        <p style="color: #ccc; margin-bottom: 20px; line-height: 1.6;">You can choose to pay the rental
+                            amount at our physical location when you come to pick up the car. A small booking fee might
+                            be applicable.</p>
+
+                        <form id="cash-form" class="payment-form">
+                            <div class="checkbox-group" style="margin-bottom: 20px;">
+                                <input type="checkbox" id="agree-terms" required>
+                                <label for="agree-terms" style="margin: 0; cursor: pointer; font-size: 0.95rem;">I agree
+                                    to the rental terms and conditions.</label>
+                            </div>
+                            <button type="submit" class="btn btn-block mt-3"
+                                style="font-size: 1.1rem; padding: 15px;">Confirm Booking <i
+                                    class="fa-solid fa-calendar-check" style="margin-left: 5px;"></i></button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        // Payment tabs logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const methodBtns = document.querySelectorAll('.payment-method-btn');
+            const sections = document.querySelectorAll('.payment-section-content');
+
+            methodBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active from all
+                    methodBtns.forEach(b => b.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+
+                    // Add active to clicked
+                    btn.classList.add('active');
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // Format card number with spaces
+            const cardNumInput = document.getElementById('card-num');
+            if (cardNumInput) {
+                cardNumInput.addEventListener('input', function (e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    let matches = value.match(/\d{4,16}/g);
+                    let match = matches && matches[0] || '';
+                    let parts = [];
+                    for (let i = 0, len = match.length; i < len; i += 4) {
+                        parts.push(match.substring(i, i + 4));
+                    }
+                    if (parts.length) {
+                        e.target.value = parts.join(' ');
+                    } else {
+                        e.target.value = value;
+                    }
+                });
+            }
+
+            // Format expiry date
+            const expInput = document.getElementById('expiry');
+            if (expInput) {
+                expInput.addEventListener('input', function (e) {
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    if (value.length > 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    e.target.value = value;
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
